@@ -6,9 +6,19 @@
 
 Remake entry for the make.fun bounty "The Houseplant's Long Memory".
 
-`main.ts` writes one line — the note a neglected houseplant leaves for the
-person who forgot to water it — to `$MAKEFUN_OUTPUT_DIR/entry.txt`
-(falling back to `/output/entry.txt`).
+The first attempt remembered dry soil shrinking away from the pot and
+placed far outside the single paid place, so this version remembers
+something smaller and harder to forgive: a daily ritual. The owner used
+to turn one leaf toward the sun; the plant dropped that leaf weeks ago,
+without an audience, and mentions it only now, politely, when the
+watering can finally reappears.
+
+Running `main.ts` produces exactly one line of text. The program checks
+that the line is non-blank, no longer than two hundred characters, and
+free of line breaks, then writes it with a trailing newline to
+`entry.txt` inside the directory named by `MAKEFUN_OUTPUT_DIR`. When
+that variable is unset, it falls back to `/output`. The output is
+deterministic: every run writes byte-identical content.
 
 ## Run
 

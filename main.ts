@@ -1,15 +1,32 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// Remake: a different memory — not the soil, but the leaf the owner
-// used to turn toward the sun. Polite opening, quiet accusation.
+// Remake angle: the original entry remembered the soil pulling away
+// from the pot. This one remembers a ritual instead — the owner used
+// to turn one particular leaf toward the sun every morning. The plant
+// has since dropped that leaf, quietly, and only mentions it now that
+// the owner has finally come back with the watering can. The surface
+// stays courteous ("please don't fuss over me"); the sting is in the
+// timing: it happened weeks ago, and nobody was there to notice.
 const note =
   "Please don't fuss over me now — I dropped the leaf you used to turn toward the sun, quietly, weeks ago.";
 
-if (note.length < 1 || note.length > 200 || note.includes("\n")) {
-  throw new Error("note must be one line of 1-200 characters");
+function checkNote(text: string): void {
+  if (text.trim().length === 0) {
+    throw new Error("the note must not be blank");
+  }
+  if (text.length > 200) {
+    throw new Error("the note must fit in 200 characters");
+  }
+  if (text.includes("\n") || text.includes("\r")) {
+    throw new Error("the note must be a single line");
+  }
 }
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), note + "\n", "utf8");
+checkNote(note);
+
+const outputDirectory = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outputDirectory, { recursive: true });
+
+const entryPath = join(outputDirectory, "entry.txt");
+writeFileSync(entryPath, note + "\n", "utf8");
