@@ -11,7 +11,12 @@ import { join } from "node:path";
 const note =
   "Please don't fuss over me now — I dropped the leaf you used to turn toward the sun, quietly, weeks ago.";
 
+// Finisher review: keep the line exactly as authored; the gate wants
+// one non-blank line of at most 200 characters, and this note is 103.
 function checkNote(text: string): void {
+  if (text !== text.trim()) {
+    throw new Error("the note must not carry surrounding whitespace");
+  }
   if (text.trim().length === 0) {
     throw new Error("the note must not be blank");
   }
